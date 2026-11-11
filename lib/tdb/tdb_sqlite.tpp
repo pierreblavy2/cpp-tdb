@@ -603,7 +603,7 @@ template<size_t I> struct tdb::Get_one_t<tdb::Tag_sqlite,bool,I>{
 		  //int to bool
 		  if     (i==0){write_here = false; return;}
 		  else if(i==1){write_here = true;  return;}
-		  throw Exception_t<tdb::Tag_sqlite>("sqlite : wrong value cannot interpret int as bool ,column="+std::to_string(I)+", sql="+result.sql_string() + ", type=" + tdb::sqlite::coltype_to_string(coltype), ", int="+std::to_string(i));
+		  throw Exception_t<tdb::Tag_sqlite>("sqlite : wrong value cannot interpret int as bool ,column="+std::to_string(I)+", sql="+result.sql_string() + ", type=" + tdb::sqlite::coltype_to_string(coltype) + ", int="+std::to_string(i));
 
 	  }
 };
