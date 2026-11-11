@@ -594,7 +594,7 @@ template<size_t I> struct tdb::Get_one_t<tdb::Tag_sqlite,bool,I>{
 	  static constexpr bool is_implemented=true;
 
 	  template<typename Return_tt>
-	  static void run(const Result_t<Tag_sqlite,Return_tt> &result, std::string& write_here){
+	  static void run(const Result_t<Tag_sqlite,Return_tt> &result, bool& write_here){
 		  //get an int
 		  const auto coltype=sqlite3_column_type(result.native_query, static_cast<int>(I) );
 		  if(coltype!=SQLITE_INTEGER){throw tdb::Exception_t<tdb::Tag_sqlite>("sqlite : wrong type cannot get bool (from integer) ,column="+std::to_string(I)+", sql="+result.sql_string() + ", type=" + tdb::sqlite::coltype_to_string(coltype));}
