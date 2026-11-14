@@ -33,7 +33,8 @@ struct tdb::Connection_t<tdb::Tag_sqlite>{
 	static constexpr bool is_implemented = true;
 
 	~Connection_t() noexcept(false) {disconnect(); }            //disconnect
-	void connect(const std::string &s);
+    //void connect(const std::string &s);
+    void connect(const std::string& s, int flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE);
 
 
 	void disconnect();
@@ -49,10 +50,9 @@ struct tdb::Connection_t<tdb::Tag_sqlite>{
 	Connection_t& operator=(const Connection_t&)=delete;
 
 	//(default) constructible, custom constructors
-	Connection_t(){}
-	explicit Connection_t(const char* db_name_)       {connect(db_name_);}
-	explicit Connection_t(const std::string& db_name_){connect(db_name_);}
-
+	Connection_t(){}    
+    explicit Connection_t(const char*        db_name_, int flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE) {connect(db_name_, flags);}
+    explicit Connection_t(const std::string& db_name_, int flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE) {connect(db_name_, flags);}
 
 	//if possible construct from : db_name, db_host="", db_user="", db_pass="",port=0,extra="");
 	explicit Connection_t(

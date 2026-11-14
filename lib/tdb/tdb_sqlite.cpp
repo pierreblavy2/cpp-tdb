@@ -64,7 +64,7 @@ void tdb::Connection_t<tdb::Tag_sqlite>::disconnect(){
 	if(status != SQLITE_OK){throw Exception_t<tdb::Tag_sqlite>("Error when closing sqlite3 connection, error_code=" + std::to_string(status) );}
 }
 
-
+/*
 void tdb::Connection_t<tdb::Tag_sqlite>::connect(const std::string &db_name){
 	std::lock_guard<std::mutex> lk(native_mutex);
 
@@ -88,9 +88,27 @@ void tdb::Connection_t<tdb::Tag_sqlite>::connect(const std::string &db_name){
 	}
 
 }
+*/
 
+void tdb::Connection_t<tdb::Tag_sqlite>::connect(const std::string &db_name, int flags) {
+    std::lock_guard<std::mutex> lk(native_mutex);
 
+    int rc = sqlite3_open_v2(db_name.c_str(), &native_connection, flags, nullptr);
 
+    if (rc != SQLITE_OK) {
+        sqlite3_close(native_connection);
+        native_connection = nullptr;
+        throw Exception_t<tdb::Tag_sqlite>("Cannot connect to sqlite. db_name=" + db_name + ", error_code=" + std::to_string(rc));
+    }
+
+    try {
+        tdb::execute(*this, "PRAGMA foreign_keys = ON");  //note useless if read only, but harmless
+    } catch (...) {
+        sqlite3_close(native_connection);
+        native_connection = nullptr;
+        throw;
+    }
+}
 
 
 //=== native stuff ===
