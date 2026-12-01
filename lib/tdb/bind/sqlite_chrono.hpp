@@ -6,16 +6,16 @@
 
 
 //=== Bind durations ===
-template<size_t I,typename Rep, typename Period, typename... A>
+template<size_t I,typename Rep, typename Period>
 struct tdb::Bind_one_t<
   tdb::Tag_sqlite,
-  std::chrono::duration<Rep,Period,A...>,
+  std::chrono::duration<Rep,Period>,
   I
 >{
 	static constexpr bool is_implemented=true;
 	static_assert(I <  std::numeric_limits<int>::max() , "Too many bound parameters");
 
-	typedef std::chrono::duration<Rep,Period,A...>        duration_t;
+	typedef std::chrono::duration<Rep,Period>        duration_t;
 	//typedef decltype( std::declval<duration_t>().count() ) count_t;
 	typedef Rep count_t;
 
@@ -30,10 +30,10 @@ struct tdb::Bind_one_t<
 
 
 //=== Get durations ===
-template<size_t I,typename Rep, typename Period, typename... A>
-struct tdb::Get_one_t<tdb::Tag_sqlite,std::chrono::duration<Rep,Period,A...>,I>{
+template<size_t I,typename Rep, typename Period>
+struct tdb::Get_one_t<tdb::Tag_sqlite,std::chrono::duration<Rep,Period>,I>{
 	  static constexpr bool is_implemented=true;
-	  typedef std::chrono::duration<Rep,Period,A...> duration_t;
+	  typedef std::chrono::duration<Rep,Period> duration_t;
 	  typedef Rep count_t;
 
 
