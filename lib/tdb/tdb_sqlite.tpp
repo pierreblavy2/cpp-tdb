@@ -188,7 +188,7 @@ struct tdb::Bind_one_t<
 		if constexpr(std::is_same<T,sqlite3_int64>::value){
 			status = sqlite3_bind_int64(q.native_query,q.native_nb_bind,i);
 		}else{
-			sqlite3_int64 i64=boost::numeric_cast<T>(i);
+			sqlite3_int64 i64=boost::numeric_cast<sqlite3_int64>(i);
 			status = sqlite3_bind_int64(q.native_query,q.native_nb_bind,i64);
 		}
 
