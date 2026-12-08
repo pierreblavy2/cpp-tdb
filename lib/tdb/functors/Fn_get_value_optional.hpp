@@ -81,7 +81,7 @@ struct Fn_get_value_optional<Tag_t, Return_tt, std::tuple<Bind_a...> , true >{
 
 	template<typename... A>
 	void prepare(Connection_t<Tag_t>& db_, A&& ... a ){
-		db=db_;
+		db=&db_;
 		auto l = impl::connection_lock_guard (db_);
 		auto s = tdb::sql<Tag_t>(std::forward<A>(a)...);
 		prepare_here<Return_tt,Bind_tt> (q, db_,s);
