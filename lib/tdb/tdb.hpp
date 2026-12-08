@@ -767,15 +767,16 @@ namespace tdb{
     }
 
 
-    template<typename Tag_t, typename A1, typename... A>
-    Rowid<Tag_t> insert_a(Query<Tag_t,std::tuple<>, std::tuple<A1,A...> > &q, const A1& bind_me1, const A&... bind_me){
-    	return insert(q,std::tie(bind_me1,bind_me...));
-    }
+template<typename Tag_t, typename... A>
+Rowid<Tag_t> insert_a(Query<Tag_t,std::tuple<>, std::tuple<A...> > &q, const A&... bind_me){
+	return insert(q,std::tie(bind_me...));
+}
 
-    template<typename Tag_t, typename Sql_tt, typename A1, typename... A>
-    Rowid<Tag_t> insert_a(Connection_t<Tag_t> &c, const Sql_tt &sql_t, const A1& bind_me1, const A&... bind_me){
-    	return insert(c,sql_t,std::tie(bind_me1,bind_me...));
-    }
+template<typename Tag_t, typename Sql_tt, typename... A>
+Rowid<Tag_t> insert_a(Connection_t<Tag_t> &c, const Sql_tt &sql_t, const A&... bind_me){
+	return insert(c,sql_t,std::tie(bind_me...));
+}
+
 
 
 
